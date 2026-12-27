@@ -748,6 +748,7 @@ section {
 .hero {
   background:
     linear-gradient(90deg, rgba(31, 20, 15, 0.93) 30%, rgba(31, 20, 15, 0.55)),
+    url("assets/images/hero.jpg") center / cover,
     linear-gradient(135deg, #2b1d16, #3d2a20);
 }
 
@@ -824,16 +825,19 @@ section {
 .feat-1 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.92), rgba(31, 20, 15, 0.1)),
+    url("assets/images/coffee.jpg") center / cover,
     linear-gradient(160deg, #6b4a34, #2b1d16);
 }
 .feat-2 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.92), rgba(31, 20, 15, 0.1)),
+    url("assets/images/bakery.jpg") center / cover,
     linear-gradient(160deg, #8a6844, #2b1d16);
 }
 .feat-3 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.92), rgba(31, 20, 15, 0.1)),
+    url("assets/images/brunch.jpg") center / cover,
     linear-gradient(160deg, #4a3326, #1f140f);
 }
 
@@ -966,31 +970,37 @@ section {
 .tile-1 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.8), rgba(31, 20, 15, 0.05)),
+    url("assets/images/coffee.jpg") center / cover,
     linear-gradient(160deg, #6b4a34, #2b1d16);
 }
 .tile-2 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.8), rgba(31, 20, 15, 0.05)),
+    url("assets/images/bakery.jpg") center / cover,
     linear-gradient(160deg, #8a6844, #3d2a20);
 }
 .tile-3 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.8), rgba(31, 20, 15, 0.05)),
+    url("assets/images/interior.jpg") center / cover,
     linear-gradient(160deg, #4a3326, #1f140f);
 }
 .tile-4 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.8), rgba(31, 20, 15, 0.05)),
+    url("assets/images/brunch.jpg") center / cover,
     linear-gradient(120deg, #8a6844, #2b1d16);
 }
 .tile-5 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.8), rgba(31, 20, 15, 0.05)),
+    url("assets/images/latte-art.jpg") center / cover,
     linear-gradient(160deg, #5a3d2b, #3d2a20);
 }
 .tile-6 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.8), rgba(31, 20, 15, 0.05)),
+    url("assets/images/evening.jpg") center / cover,
     linear-gradient(160deg, #2b1d16, #6b4a34);
 }
 
@@ -1021,7 +1031,8 @@ section {
   }
   .hero {
     background:
-      linear-gradient(rgba(31, 20, 15, 0.85), rgba(31, 20, 15, 0.85)),
+      linear-gradient(rgba(31, 20, 15, 0.70), rgba(31, 20, 15, 0.74)),
+    url("assets/images/hero.jpg") center / cover,
       linear-gradient(135deg, #2b1d16, #3d2a20);
   }
 }
