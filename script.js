@@ -34,14 +34,31 @@ window.addEventListener("scroll", () => {
 
 // ===== Menu data =====
 const categories = [
+  { id: "starters", label: "Starters" },
+  { id: "veg", label: "Veg" },
+  { id: "nonveg", label: "Non-Veg" },
   { id: "coffee", label: "Coffee" },
-  { id: "tea", label: "Tea & Coolers" },
-  { id: "bakery", label: "Bakery" },
-  { id: "brunch", label: "Brunch" },
-  { id: "desserts", label: "Desserts" },
 ];
 
 const menuData = [
+  ...[
+    ["starters", "Paneer Tikka", 249, true, "Tandoor-grilled paneer and peppers with mint chutney.", "Bestseller"],
+    ["starters", "Chicken Tikka", 299, false, "Boneless chicken marinated in spiced yoghurt and grilled over charcoal."],
+    ["starters", "Hara Bhara Kebab", 199, true, "Crisp spinach and pea patties with coriander chutney."],
+    ["starters", "Chicken 65", 279, false, "Fried chicken tossed with garlic, red chilli and curry leaves."],
+    ["starters", "Crispy Corn", 179, true, "Golden corn with lime, spring onion and chaat masala."],
+    ["starters", "Fish Amritsari", 329, false, "Carom-spiced fish in a crisp gram flour coating."],
+    ["veg", "Paneer Butter Masala", 289, true, "Soft paneer in a buttery tomato and cashew gravy."],
+    ["veg", "Dal Makhani", 239, true, "Black lentils slow-cooked with butter and cream."],
+    ["veg", "Kadai Mushroom", 259, true, "Mushrooms and peppers tossed with crushed coriander seeds."],
+    ["veg", "Veg Dum Biryani", 269, true, "Layered basmati rice, garden vegetables and saffron with raita."],
+    ["veg", "Palak Paneer", 279, true, "Paneer simmered in spinach with garlic and cumin."],
+    ["nonveg", "Butter Chicken", 349, false, "Tandoori chicken in tomato gravy with cream and dried fenugreek.", "Bestseller"],
+    ["nonveg", "Chicken Dum Biryani", 329, false, "Saffron rice layered with marinated chicken, served with raita."],
+    ["nonveg", "Mutton Rogan Josh", 449, false, "Tender mutton braised with Kashmiri chilli and fennel."],
+    ["nonveg", "Chicken Kolhapuri", 339, false, "Chicken in a fiery roasted coconut and chilli masala."],
+    ["nonveg", "Goan Fish Curry", 389, false, "Fish simmered in coconut milk with tangy tamarind."],
+  ].map(([cat, name, price, veg, desc, tag]) => ({cat, name, price, veg, desc, tag})),
   // Coffee
   {
     cat: "coffee",
@@ -96,199 +113,9 @@ const menuData = [
     desc: "Vanilla gelato drowned in a hot espresso shot.",
   },
 
-  // Tea & Coolers
-  {
-    cat: "tea",
-    name: "Masala Chai",
-    price: 120,
-    veg: true,
-    tag: "Bestseller",
-    desc: "Strong Assam tea simmered with fresh spices.",
-  },
-  {
-    cat: "tea",
-    name: "Darjeeling First Flush",
-    price: 190,
-    veg: true,
-    desc: "Light, floral and delicate. Served in a pot.",
-  },
-  {
-    cat: "tea",
-    name: "Matcha Latte",
-    price: 270,
-    veg: true,
-    tag: "New",
-    desc: "Ceremonial-grade matcha with steamed milk.",
-  },
-  {
-    cat: "tea",
-    name: "Iced Peach Tea",
-    price: 210,
-    veg: true,
-    desc: "Black tea, peach and a touch of lemon.",
-  },
-  {
-    cat: "tea",
-    name: "Virgin Mojito",
-    price: 220,
-    veg: true,
-    desc: "Mint, lime and soda, crisp and refreshing.",
-  },
-  {
-    cat: "tea",
-    name: "Fresh Lime Soda",
-    price: 150,
-    veg: true,
-    desc: "Sweet, salted or mixed. Your choice.",
-  },
-
-  // Bakery
-  {
-    cat: "bakery",
-    name: "Butter Croissant",
-    price: 150,
-    veg: true,
-    tag: "Bestseller",
-    desc: "Flaky, golden and baked fresh every morning.",
-  },
-  {
-    cat: "bakery",
-    name: "Chocolate Brownie",
-    price: 170,
-    veg: true,
-    desc: "Dense, fudgy brownie with dark chocolate chunks.",
-  },
-  {
-    cat: "bakery",
-    name: "Blueberry Muffin",
-    price: 140,
-    veg: true,
-    desc: "Soft muffin loaded with real blueberries.",
-  },
-  {
-    cat: "bakery",
-    name: "Almond Danish",
-    price: 180,
-    veg: true,
-    desc: "Crisp pastry with almond cream and flakes.",
-  },
-  {
-    cat: "bakery",
-    name: "Banana Walnut Loaf",
-    price: 130,
-    veg: true,
-    desc: "Moist loaf, great with a hot coffee.",
-  },
-  {
-    cat: "bakery",
-    name: "Garlic Focaccia",
-    price: 160,
-    veg: true,
-    desc: "Olive oil, rosemary and roasted garlic.",
-  },
-
-  // Brunch
-  {
-    cat: "brunch",
-    name: "Avocado Toast",
-    price: 320,
-    veg: true,
-    tag: "Chef's Pick",
-    desc: "Sourdough, smashed avocado, cherry tomato and seeds.",
-  },
-  {
-    cat: "brunch",
-    name: "Classic Club Sandwich",
-    price: 300,
-    veg: true,
-    desc: "Toasted layers with fresh veggies and herb mayo.",
-  },
-  {
-    cat: "brunch",
-    name: "Chicken Pesto Panini",
-    price: 360,
-    veg: false,
-    tag: "Bestseller",
-    desc: "Grilled chicken, basil pesto and mozzarella.",
-  },
-  {
-    cat: "brunch",
-    name: "Pesto Pasta",
-    price: 340,
-    veg: true,
-    desc: "Penne tossed in basil pesto with parmesan.",
-  },
-  {
-    cat: "brunch",
-    name: "Pancake Stack",
-    price: 290,
-    veg: true,
-    desc: "Fluffy pancakes with maple syrup and fresh fruit.",
-  },
-  {
-    cat: "brunch",
-    name: "Shakshuka",
-    price: 330,
-    veg: false,
-    desc: "Eggs baked in spiced tomato sauce with toasted bread.",
-  },
-  {
-    cat: "brunch",
-    name: "Eggs Benedict",
-    price: 380,
-    veg: false,
-    desc: "Poached eggs, hollandaise and toasted brioche.",
-  },
-
-  // Desserts
-  {
-    cat: "desserts",
-    name: "Cheesecake Slice",
-    price: 220,
-    veg: true,
-    tag: "Bestseller",
-    desc: "Creamy baked cheesecake with berry compote.",
-  },
-  {
-    cat: "desserts",
-    name: "Tiramisu",
-    price: 250,
-    veg: true,
-    desc: "Espresso-soaked layers with mascarpone cream.",
-  },
-  {
-    cat: "desserts",
-    name: "Molten Lava Cake",
-    price: 270,
-    veg: true,
-    tag: "New",
-    desc: "Warm chocolate cake with a gooey centre.",
-  },
-  {
-    cat: "desserts",
-    name: "Waffle with Ice Cream",
-    price: 260,
-    veg: true,
-    desc: "Crisp waffle, vanilla ice cream and chocolate sauce.",
-  },
-  {
-    cat: "desserts",
-    name: "Panna Cotta",
-    price: 230,
-    veg: true,
-    desc: "Silky vanilla cream with strawberry sauce.",
-  },
-  {
-    cat: "desserts",
-    name: "Gelato Scoop",
-    price: 120,
-    veg: true,
-    desc: "Choose from chocolate, vanilla or pistachio.",
-  },
 ];
 
-// ===== Menu rendering =====
-let activeCat = "coffee";
+let activeCat = "starters";
 let vegOnly = false;
 
 const tabsEl = document.getElementById("menu-tabs");
@@ -322,6 +149,12 @@ function renderMenu() {
   }
 }
 
+document.querySelectorAll("[data-category]").forEach(card => {
+  card.addEventListener("click", () => {
+    tabsEl.children[categories.findIndex(c => c.id === card.dataset.category)].click();
+  });
+});
+
 categories.forEach((c) => {
   const btn = document.createElement("button");
   btn.className = "tab-btn" + (c.id === activeCat ? " active" : "");
@@ -329,6 +162,7 @@ categories.forEach((c) => {
 
   btn.addEventListener("click", () => {
     activeCat = c.id;
+    if (activeCat === "nonveg") vegOnly = vegCheckbox.checked = false;
     tabsEl
       .querySelectorAll(".tab-btn")
       .forEach((b) => b.classList.toggle("active", b === btn));
@@ -340,6 +174,7 @@ categories.forEach((c) => {
 
 vegCheckbox.addEventListener("change", () => {
   vegOnly = vegCheckbox.checked;
+  if (vegOnly && activeCat === "nonveg") tabsEl.children[1].click();
   renderMenu();
 });
 

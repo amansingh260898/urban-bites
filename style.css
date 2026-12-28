@@ -748,8 +748,8 @@ section {
 /* ===== Hero upgrade (photo + dark overlay) ===== */
 .hero {
   background:
-    linear-gradient(90deg, rgba(31, 20, 15, 0.93) 30%, rgba(31, 20, 15, 0.55)),
-    url("assets/images/hero.jpg") center / cover,
+    linear-gradient(90deg, rgba(31, 20, 15, 0.91) 20%, rgba(31, 20, 15, 0.12)),
+    url("assets/images/feast.jpg") center / cover,
     linear-gradient(135deg, #2b1d16, #3d2a20);
 }
 
@@ -832,13 +832,13 @@ section {
 .feat-2 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.92), rgba(31, 20, 15, 0.1)),
-    url("assets/images/bakery.jpg") center / cover,
+    url("assets/images/feast.jpg") right bottom / max(230%, 990px) auto,
     linear-gradient(160deg, #8a6844, #2b1d16);
 }
 .feat-3 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.92), rgba(31, 20, 15, 0.1)),
-    url("assets/images/brunch.jpg") center / cover,
+    url("assets/images/feast.jpg") right top / max(320%, 1320px) auto,
     linear-gradient(160deg, #4a3326, #1f140f);
 }
 
@@ -977,7 +977,7 @@ section {
 .tile-2 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.8), rgba(31, 20, 15, 0.05)),
-    url("assets/images/bakery.jpg") center / cover,
+    url("assets/images/feast.jpg") right bottom / max(230%, 990px) auto,
     linear-gradient(160deg, #8a6844, #3d2a20);
 }
 .tile-3 {
@@ -989,7 +989,7 @@ section {
 .tile-4 {
   background:
     linear-gradient(to top, rgba(31, 20, 15, 0.8), rgba(31, 20, 15, 0.05)),
-    url("assets/images/brunch.jpg") center / cover,
+    url("assets/images/feast.jpg") right top / max(320%, 1320px) auto,
     linear-gradient(120deg, #8a6844, #2b1d16);
 }
 .tile-5 {
@@ -1033,7 +1033,7 @@ section {
   .hero {
     background:
       linear-gradient(rgba(31, 20, 15, 0.70), rgba(31, 20, 15, 0.74)),
-    url("assets/images/hero.jpg") center / cover,
+    url("assets/images/feast.jpg") center / cover,
       linear-gradient(135deg, #2b1d16, #3d2a20);
   }
 }
