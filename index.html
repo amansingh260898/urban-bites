@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=cart1" />
   </head>
 
   <body>
@@ -36,6 +36,7 @@
 
       <a href="#reservation" class="nav-cta">Reserve a Table</a>
 
+      <button id="open-cart" aria-haspopup="dialog">Cart <b id="count" aria-live="polite">0</b></button>
       <button
         class="menu-toggle"
         id="menu-toggle"
@@ -45,6 +46,21 @@
       </button>
     </header>
 
+    <dialog id="cart" aria-labelledby="cart-title">
+      <div class="line"><h2 id="cart-title">Your cart</h2><button id="close-cart" aria-label="Close cart">×</button></div>
+      <div id="items"></div>
+      <a id="browse" href="#menu">Browse menu</a>
+      <form id="checkout">
+        <div class="line total"><strong>Total</strong><strong id="total"></strong></div>
+        <div class="form-group"><label for="table-no">Table number (optional)</label>
+          <input id="table-no" maxlength="12" placeholder="e.g. 05"></div>
+        <div class="form-group"><label for="instructions">Order notes (optional)</label>
+          <input id="instructions" maxlength="160" placeholder="e.g. Less spicy"></div>
+        <p class="demo-note"></p>
+        <button class="wa">Order on WhatsApp</button>
+        <button type="button" id="clear-cart">Clear cart</button>
+      </form>
+    </dialog>
     <main>
       <!-- Hero section -->
       <div class="page" id="home">
@@ -60,7 +76,7 @@
             </p>
 
             <div class="hero-buttons">
-              <a href="#menu" class="btn btn-gold">View Our Menu</a>
+              <a href="#menu" class="btn btn-gold">View Menu &amp; Order</a>
               <a href="#reservation" class="btn btn-outline">Book a Table</a>
             </div>
 
@@ -235,7 +251,7 @@
               <label for="res-name">Full Name</label>
               <input
                 type="text"
-                id="res-name"
+                id="res-name" maxlength="60"
                 placeholder="Your name"
                 required
               />
@@ -285,14 +301,14 @@
           <div class="form-group">
             <label for="res-note">Special Request (optional)</label>
             <textarea
-              id="res-note"
+              id="res-note" maxlength="200"
               rows="3"
               placeholder="Birthday, window seat, etc."
             ></textarea>
           </div>
 
-          <button type="submit" class="btn btn-gold form-btn">
-            Try Demo Reservation
+          <p class="demo-note"></p><button type="submit" class="wa">
+            Request table on WhatsApp
           </button>
           <p class="form-success" id="form-success" hidden></p>
         </form>
@@ -322,7 +338,7 @@
             </div>
             <div class="info-block">
               <h3>Contact</h3>
-              <p>+91 XXXXX XXXXX<br />hello@urbanbites.example</p>
+              <p class="demo-note"></p><button class="wa" id="chat">Chat on WhatsApp</button>
             </div>
             <a href="#reservation" class="btn btn-gold">Book a Table</a>
           </div>
@@ -364,6 +380,6 @@
       </footer>
     </footer>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=cart1"></script>
   </body>
 </html>

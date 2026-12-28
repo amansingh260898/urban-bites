@@ -1234,3 +1234,35 @@ button {
     grid-auto-rows: 130px;
   }
 }
+
+/* Menu controls and order review */
+.line, .step, #open-cart { display:flex; align-items:center; justify-content:space-between; gap:10px }
+#open-cart, .step, .add { border:1px solid var(--gold); border-radius:24px; background:#251911; color:var(--gold); font:600 14px Inter,Arial,sans-serif }
+#open-cart { padding:7px 10px 7px 15px; cursor:pointer }
+#count { border-radius:20px; padding:4px 7px; color:var(--espresso); background:var(--gold); min-width:25px }
+.menu-item {display:flex; flex-direction:column}
+.actions { margin-top:auto; padding-top:18px; flex-wrap:wrap }
+.actions .menu-tag {margin:0}
+.add { padding:11px 25px; cursor:pointer }
+.add:hover, .step button:hover { background:var(--gold); color:var(--espresso) }
+.step { gap:4px }
+.step button, #close-cart { cursor:pointer; width:40px; height:40px; border-radius:50%; background:transparent; color:var(--gold); border:none; font-size:22px }
+.step b { min-width:20px; text-align:center; color:var(--cream) }
+body:has(#cart[open]) { overflow:hidden }
+#cart { background:var(--espresso); color:var(--cream); margin:auto; width:min(460px,94vw); max-height:90dvh; padding:22px; border:1px solid #795b38; border-radius:20px; overscroll-behavior:contain }
+#cart::backdrop { background:#120c09bb; backdrop-filter:blur(4px) }
+#cart h2 { font: bold 30px "Playfair Display",Georgia,serif }
+#items {margin:16px 0}
+.cart-row, .total { border-top:1px solid #604734; padding:14px 0 }
+.cart-row .line + .line {margin-top:6px}
+.cart-row small, .demo-note {color:var(--muted); font-size:14px}
+#browse,.total {color:var(--gold)}
+.total { margin-top:16px; font-size:20px }
+#cart .form-group {margin-bottom:12px}
+.wa, #clear-cart {cursor:pointer; border:0; width:100%; border-radius:12px; padding:14px; margin-top:12px; font:bold 15px Inter,Arial,sans-serif}
+.wa { background:#8de1ae; color:#133523 }
+.wa:hover {background:#baf4d0}
+#clear-cart {background:transparent; color:var(--text); text-decoration:underline}
+@media(max-width:1080px){.navbar .nav-cta {display:none}}
+@media(max-width:900px){.navbar,.navbar.scrolled{padding-inline:4%}.navbar nav{gap:14px}}
+@media(max-width:768px){#open-cart{margin-left:auto;margin-right:12px}#cart{padding:18px}}

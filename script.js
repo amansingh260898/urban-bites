@@ -115,6 +115,27 @@ const menuData = [
 
 ];
 
+const byId = id => document.getElementById(id);
+const cart = new Map();
+const storageKey = "urban-bites-cart-v1";
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+  for (const {name} of menuData) {
+    const n = saved[name];
+    if (Number.isInteger(n) && n > 0 && n <= 99) cart.set(name, n);
+  }
+} catch { /* Private browsing may disable storage. */ }
+
+function controls(item) {
+  const id = menuData.indexOf(item);
+  const qty = cart.get(item.name) || 0;
+  return qty ? `<div class="step">
+    <button data-minus="${id}" aria-label="Decrease ${item.name}">−</button>
+    <b>${qty}</b>
+    <button data-plus="${id}" aria-label="Increase ${item.name}" ${qty >= 99 ? "disabled" : ""}>+</button>
+  </div>` : `<button class="add" data-plus="${id}" aria-label="Add ${item.name}">+ Add</button>`;
+}
+
 let activeCat = "starters";
 let vegOnly = false;
 
@@ -139,7 +160,7 @@ function renderMenu() {
           <span class="price">₹${item.price}</span>
         </div>
         <p>${item.desc}</p>
-        ${item.tag ? `<span class="menu-tag">${item.tag}</span>` : ""}
+        <div class="line actions"><span>${item.tag ? `<span class="menu-tag">${item.tag}</span>` : ""}</span>${controls(item)}</div>
       </article>`,
     )
     .join("");
@@ -213,24 +234,92 @@ route(); // page load par Home open hoga
 // ===== Footer year =====
 document.getElementById("year").textContent = new Date().getFullYear();
 
-// ===== Reservation form (demo) =====
-const resForm = document.getElementById("reservation-form");
-const resDate = document.getElementById("res-date");
-const formSuccess = document.getElementById("form-success");
+// Set a public WhatsApp destination in international digits, or leave empty for the share picker.
+const whatsappNumber = "917061328961";
+const dialog = byId("cart");
+const money = amount => "₹" + amount.toLocaleString("en-IN");
+const lines = () => menuData.filter(i => cart.has(i.name));
+const subtotal = item => item.price * cart.get(item.name);
+const total = () => lines().reduce((sum, item) => sum + subtotal(item), 0);
 
-// Past dates block karo
-resDate.min = new Date().toISOString().split("T")[0];
+function updateCart() {
+  byId("count").textContent = [...cart.values()].reduce((a,b) => a+b, 0);
+  byId("items").innerHTML = lines().map(item => `
+    <div class="cart-row">
+      <div class="line"><strong>${item.name}</strong><strong>${money(subtotal(item))}</strong></div>
+      <div class="line"><small>${money(item.price)} each</small>${controls(item)}</div>
+    </div>`).join("") || "<p>Your cart is empty. Add a dish from the menu.</p>";
+  byId("total").textContent = money(total());
+  byId("checkout").hidden = !cart.size;
+  try { localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(cart))); } catch {}
+}
+updateCart();
+function changeQuantity(e) {
+  const button = e.target.closest("[data-plus],[data-minus]");
+  if (!button) return;
+  const {plus, minus} = button.dataset;
+  const item = menuData[plus ?? minus];
+  const n = (cart.get(item.name) || 0) + (plus !== undefined ? 1 : -1);
+  if (n > 99) return;
+  if (n > 0) cart.set(item.name, n);
+  else cart.delete(item.name);
+  const parent = e.currentTarget;
+  renderMenu();
+  updateCart();
+  const focus = parent.querySelector(`[data-${minus !== undefined && n ? "minus" : "plus"}="${plus ?? minus}"]`);
+  (focus || byId("browse")).focus({preventScroll:true});
+}
+gridEl.addEventListener("click",changeQuantity);
+byId("items").addEventListener("click",changeQuantity);
+byId("open-cart").onclick = () => {
+  navMenu.classList.remove("active");
+  dialog.showModal();
+};
+byId("close-cart").onclick = byId("browse").onclick = () => dialog.close();
+byId("clear-cart").onclick = () => {
+  cart.clear();
+  byId("checkout").reset();
+  updateCart();
+  renderMenu();
+  byId("browse").focus();
+};
+window.addEventListener("hashchange", () => dialog.close());
 
-resForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-
-  const name = document.getElementById("res-name").value.trim();
-  const time = document.getElementById("res-time").value;
-
-  formSuccess.textContent =
-    `Thank you, ${name}! Your request for ${resDate.value} at ${time} ` +
-    `is a demo. No booking was made or saved.`;
-  formSuccess.hidden = false;
-
-  resForm.reset();
+document.querySelectorAll(".demo-note").forEach(p => {
+  p.textContent = (whatsappNumber ? "Demo with NX Technologies (+91 70613 28961). " : "Choose a WhatsApp contact. ") +
+    "Review and tap Send in WhatsApp. No real order or booking is placed.";
 });
+function whatsapp(parts) {
+  const text = encodeURIComponent(parts.filter(Boolean).join("\n"));
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + text, "_blank", "noopener,noreferrer");
+}
+const value = id => byId(id).value.trim();
+byId("chat").onclick = () => whatsapp(["Hi! I have a question about the Urban Bites demo."]);
+byId("checkout").onsubmit = e => {
+  e.preventDefault();
+  if (!cart.size) return;
+  whatsapp(["*Urban Bites | Demo order*",
+    value("table-no") && "Table: " + value("table-no"),
+    ...lines().map(i => cart.get(i.name) + " × " + i.name + " — " + money(subtotal(i))),
+    "*Total: " + money(total()) + "*",
+    value("instructions") && "Notes: " + value("instructions"),
+    "Please confirm availability."]);
+};
+
+const resDate = byId("res-date");
+resDate.min = new Date(Date.now() + 330*60000).toISOString().slice(0,10);
+byId("reservation-form").onsubmit = e => {
+  e.preventDefault();
+  const time = value("res-time");
+  const hour = Number(time.slice(0,2)) % 12 + (time.endsWith("PM") ? 12 : 0);
+  if (Date.parse(resDate.value + "T" + String(hour).padStart(2,"0") + ":00:00+05:30") <= Date.now()) {
+    byId("form-success").hidden = false;
+    byId("form-success").textContent = "Choose a future date and time (IST).";
+    return;
+  }
+  byId("form-success").hidden = true;
+  whatsapp(["*Urban Bites | Demo table request*", "Name: " + value("res-name"),
+    "Phone: " + value("res-phone"), "Date: " + resDate.value, "Time: " + time + " IST",
+    value("res-guests"), value("res-note") && "Request: " + value("res-note"),
+    "Please confirm availability."]);
+};
